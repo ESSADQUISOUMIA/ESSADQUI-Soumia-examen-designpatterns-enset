@@ -7,7 +7,6 @@ public class AncienCalculateurAdapter implements PolitiqueTarifaire {
 
     public AncienCalculateurAdapter(AncienCalculateur ancien) { this.ancien = ancien; }
     public AncienCalculateurAdapter() { this(new AncienCalculateur()); }
-
     @Override
     public double calculer(double poidsKg, double distanceKm) {
         int grammes = (int) Math.round(poidsKg * 1000);
