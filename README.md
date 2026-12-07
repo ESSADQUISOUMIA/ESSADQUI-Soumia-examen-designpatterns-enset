@@ -8,3 +8,5 @@ Patterns : Strategy, Adapter, Decorator, State, Observer + AOP (AspectJ).
 
 Dans IntelliJ : executer `Main` apres `mvn process-classes` (le tissage se fait sur target/classes).
 Diagramme : docs/diagramme-classes.puml (a coller sur plantuml.com).
+
+-
