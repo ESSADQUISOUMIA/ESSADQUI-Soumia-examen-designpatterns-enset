@@ -10,7 +10,7 @@ public class AncienCalculateurAdapter implements PolitiqueTarifaire {
 
     @Override
     public double calculer(double poidsKg, double distanceKm) {
-        int grammes = (int) Math.round(poidsKg * 1000);      // arrondi au gramme le plus proche
-        return ancien.prixCentimes(grammes, distanceKm) / 100.0; // centimes -> DH
+        int grammes = (int) Math.round(poidsKg * 1000);
+        return ancien.prixCentimes(grammes, distanceKm) / 100.0;
     }
 }
