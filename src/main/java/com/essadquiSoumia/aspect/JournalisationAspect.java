@@ -7,6 +7,7 @@ import org.aspectj.lang.annotation.Aspect;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+
 @Aspect
 public class JournalisationAspect {
     private static final List<String> JOURNAL = new CopyOnWriteArrayList<>();
