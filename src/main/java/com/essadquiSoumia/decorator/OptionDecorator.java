@@ -3,7 +3,7 @@ package com.essadquiSoumia.decorator;
 import com.essadquiSoumia.model.Site;
 import com.essadquiSoumia.strategy.PolitiqueTarifaire;
 
-/** Decorator abstrait : delegue tout a l'enveloppe. */
+
 public abstract class OptionDecorator implements TronconComposant {
     protected final TronconComposant enveloppe;
 

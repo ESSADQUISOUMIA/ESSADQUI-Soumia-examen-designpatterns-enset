@@ -6,7 +6,6 @@ import com.essadquiSoumia.strategy.TarifStandard;
 
 import java.util.Objects;
 
-/** ConcreteComponent : delegue le calcul a sa politique (Strategy). */
 public class Troncon implements TronconComposant {
     private final Site depart;
     private final Site arrivee;
