@@ -1,17 +1,45 @@
 package com.essadquiSoumia;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import com.essadquiSoumia.Adapter.AncienCalculateurAdapter;
+import com.essadquiSoumia.decorator.*;
+import com.essadquiSoumia.model.*;
+import com.essadquiSoumia.observer.*;
+import com.essadquiSoumia.security.*;
+import com.essadquiSoumia.strategy.TarifExpress;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Site casa = new Site("CAS", "Casablanca", TypeSite.DEPOT);
+        Site rabat = new Site("RAB", "Rabat", TypeSite.CENTRE_TRI);
+        Site kenitra = new Site("KEN", "Kenitra", TypeSite.POINT_RELAIS);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        Expedition exp = new Expedition(new Colis("COL-001", 10));
+        TableauDeBord tdb = new TableauDeBord();
+        ServiceInfoClient sic = new ServiceInfoClient();
+        exp.abonner(tdb);
+        exp.abonner(sic);
+
+
+        Troncon t1 = new Troncon(casa, rabat, 90);
+        TronconComposant t2 = new OptionManutention(new OptionSuivi(new Troncon(rabat, kenitra, 45)));
+        exp.ajouterTroncon(t1);
+        exp.ajouterTroncon(t2);
+        System.out.println("Cout (standard + options) = " + exp.estimerCout() + " DH");
+
+        t1.setPolitique(new TarifExpress());
+        System.out.println("Cout (t1 express)         = " + exp.estimerCout() + " DH");
+        t1.setPolitique(new AncienCalculateurAdapter());
+        System.out.println("Cout (t1 ancien calc.)    = " + exp.estimerCout() + " DH");
+
+        SecurityContext.setUtilisateur(new Utilisateur("client1", Role.CLIENT));
+        try { exp.expedier(); } catch (RuntimeException e) { System.out.println("REFUSE : " + e.getMessage()); }
+        System.out.println("Etat : " + exp.getEtatNom());
+
+        SecurityContext.setUtilisateur(new Utilisateur("agent1", Role.AGENT));
+        exp.expedier();
+        try { exp.ajouterTroncon(t1); } catch (RuntimeException e) { System.out.println("REFUSE : " + e.getMessage()); }
+        exp.desabonner(sic);
+        exp.confirmerLivraison();
+        System.out.println("Etat final : " + exp.getEtatNom());
     }
 }
