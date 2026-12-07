@@ -1,0 +1,55 @@
+@startuml
+skinparam classAttributeIconSize 0
+enum TypeSite { DEPOT CENTRE_TRI POINT_RELAIS }
+class Site
+class Colis
+interface PolitiqueTarifaire <<Strategy>> { +calculer(poidsKg, distanceKm): double }
+class TarifStandard
+class TarifExpress
+class AncienCalculateur <<Adaptee>> { +prixCentimes(poidsGrammes, distanceKm): int }
+class AncienCalculateurAdapter <<Adapter>>
+PolitiqueTarifaire <|.. TarifStandard
+PolitiqueTarifaire <|.. TarifExpress
+PolitiqueTarifaire <|.. AncienCalculateurAdapter
+AncienCalculateurAdapter --> AncienCalculateur
+interface TronconComposant <<Component>>
+class Troncon <<ConcreteComponent>>
+abstract class OptionDecorator <<Decorator>>
+class OptionSuivi
+class OptionManutention
+TronconComposant <|.. Troncon
+TronconComposant <|.. OptionDecorator
+OptionDecorator o--> TronconComposant
+OptionDecorator <|-- OptionSuivi
+OptionDecorator <|-- OptionManutention
+Troncon --> PolitiqueTarifaire
+Troncon --> Site
+Site --> TypeSite
+interface EtatExpedition <<State>>
+class EtatPreparation
+class EtatEnTransit
+class EtatLivree
+EtatExpedition <|.. EtatPreparation
+EtatExpedition <|.. EtatEnTransit
+EtatExpedition <|.. EtatLivree
+interface ExpeditionObserver <<Observer>>
+class TableauDeBord
+class ServiceInfoClient
+ExpeditionObserver <|.. TableauDeBord
+ExpeditionObserver <|.. ServiceInfoClient
+class Expedition <<Context/Subject>> {
+ +ajouterTroncon() +expedier() +confirmerLivraison()
+ +estimerCout() +abonner() +desabonner()
+}
+Expedition --> Colis
+Expedition o--> "1..*" TronconComposant
+Expedition --> EtatExpedition
+Expedition o--> "*" ExpeditionObserver
+class JournalisationAspect <<Aspect>>
+class ControleAccesAspect <<Aspect>>
+class SecurityContext
+enum Role { AGENT CLIENT }
+ControleAccesAspect ..> SecurityContext
+JournalisationAspect ..> Expedition
+ControleAccesAspect ..> Expedition
+@enduml
